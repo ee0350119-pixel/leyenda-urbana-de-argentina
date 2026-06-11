@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Leyendas Argentinas | Bestiario Mítico del Folklore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: radial-gradient(circle at 10% 30%, #0a0f1e, #03060c);
+            font-family: 'Inter', sans-serif;
+            color: #f0ede8;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" opacity="0.08"><path fill="none" d="M400 100 L500 200 L450 350 L350 350 L300 200 Z" stroke="%23d4af37" stroke-width="1.5"/><circle cx="400" cy="450" r="40" stroke="%23b8860b" stroke-width="1" fill="none"/><path d="M200 600 L300 550 L400 600 L500 550 L600 600" stroke="%23cd7f32" stroke-width="1.5" fill="none"/></svg>');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .wrapper { max-width: 1300px; margin: 0 auto; position: relative; z-index: 2; }
+        .hero { text-align: center; margin-bottom: 2.5rem; animation: fadeDown 0.6s ease-out; }
+        .hero h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #f5e7a3, #dbb42c, #b97f10);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hero h1 i { background: none; color: #e6b422; text-shadow: 0 0 8px rgba(230,180,34,0.6); }
+        .hero p { margin-top: 12px; color: #bfc9e6; max-width: 650px; margin: 12px auto 0; border-bottom: 1px dashed #4a3f2c; display: inline-block; padding-bottom: 8px; }
+        .search-section { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-bottom: 35px; align-items: center; }
+        .search-box { position: relative; width: 100%; max-width: 450px; }
+        .search-box i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #c5a059; font-size: 1.2rem; }
+        #search {
+            width: 100%; padding: 14px 20px 14px 48px; border: none; border-radius: 60px;
+            background: rgba(25, 30, 40, 0.85); backdrop-filter: blur(6px); font-size: 1rem;
+            color: #f2e8cf; border: 1px solid rgba(210, 170, 70, 0.4); transition: 0.25s;
+        }
+        #search:focus { outline: none; background: #1a1f2a; border-color: #e6b422; box-shadow: 0 0 0 3px rgba(230,180,34,0.2); }
+        .leyenda-count { background: #1e1f2c; padding: 8px 18px; border-radius: 40px; font-size: 0.85rem; font-weight: 500; color: #eac264; border: 1px solid #3a2e1c; }
+        .container { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px; margin-top: 10px; }
+        .card {
+            background: linear-gradient(145deg, rgba(28, 32, 44, 0.9), rgba(18, 22, 32, 0.95));
+            backdrop-filter: blur(4px); border-radius: 32px; cursor: pointer; overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(210, 170, 80, 0.25); box-shadow: 0 12px 20px -10px rgba(0,0,0,0.5);
+        }
+        .card:hover { transform: translateY(-8px); border-color: #e6bc7e; background: linear-gradient(145deg, #242a38, #141824); }
+        .card-img { width: 100%; height: 170px; object-fit: cover; transition: transform 0.4s; display: block; }
+        .card:hover .card-img { transform: scale(1.03); }
+        .card h3 { font-size: 1.35rem; font-weight: 700; margin: 18px 12px 12px; color: #ffdf9c; display: flex; align-items: center; gap: 8px; }
+        .card p { margin: 0 12px 18px; font-size: 0.8rem; color: #b9c3da; }
+        #libro {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.92); backdrop-filter: blur(12px); justify-content: center; align-items: center;
+            z-index: 1000; animation: fadeIn 0.25s ease;
+        }
+        .contenido {
+            background: linear-gradient(135deg, #1c211f, #0e121c); width: 90%; max-width: 700px;
+            max-height: 85vh; overflow-y: auto; padding: 1.8rem; border-radius: 42px;
+            border: 1px solid rgba(210, 170, 70, 0.6); box-shadow: 0 35px 50px rgba(0,0,0,0.6);
+            position: relative; scrollbar-width: thin;
+        }
+        .cerrar { float: right; background: #2e241a; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 100px; font-size: 1.3rem; color: #ffad60; cursor: pointer; transition: 0.2s; }
+        .cerrar:hover { background: #ad3f2c; color: white; transform: rotate(90deg); }
+        .contenido h2 { font-size: 2rem; margin: 0.2rem 0 0.6rem; color: #f7cf7c; border-left: 5px solid #e4a022; padding-left: 18px; }
+        #img { width: 100%; border-radius: 24px; margin: 12px 0 16px; box-shadow: 0 6px 14px black; border: 1px solid #cfaa5a; max-height: 260px; object-fit: cover; }
+        h4 { font-size: 1.1rem; font-weight: 700; margin: 16px 0 6px 0; color: #ffb347; display: flex; align-items: center; gap: 8px; }
+        #ataque, #evitar, #texto { background: rgba(0, 0, 0, 0.4); padding: 12px 16px; border-radius: 24px; line-height: 1.5; font-size: 0.95rem; margin-bottom: 12px; color: #ece3d4; }
+        .region-badge { display: inline-block; background: #2b2217; border-radius: 30px; padding: 5px 12px; font-size: 0.75rem; font-weight: 500; margin-top: 6px; color: #e2bc78; }
+        @keyframes fadeDown { from { opacity: 0; transform: translateY(-25px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .empty-message { text-align: center; font-size: 1.3rem; padding: 40px; background: rgba(0,0,0,0.4); border-radius: 60px; color: #ddb86a; }
+        footer { margin-top: 50px; text-align: center; font-size: 0.75rem; opacity: 0.6; border-top: 1px solid #33271a; padding-top: 25px; }
+        @media (max-width: 550px) { .hero h1 { font-size: 1.8rem; } .container { gap: 18px; } .contenido { padding: 1.2rem; } }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="hero">
+        <h1><i class="fas fa-book-open"></i> Leyendas Argentinas <i class="fas fa-skull"></i></h1>
+        <p>▸ Mitos profundos del Litoral, la Pampa, la Patagonia y el Norte argentino ◂</p>
+    </div>
+    <div class="search-section">
+        <div class="search-box"><i class="fas fa-search"></i><input type="text" id="search" placeholder="Buscar por nombre, región o palabra clave..." autocomplete="off"></div>
+        <div class="leyenda-count" id="resultCount">✨ 13 leyendas ✨</div>
+    </div>
+    <div class="container" id="container"></div>
+    <footer><i class="fas fa-moon"></i> Bestiario mítico argentino • tradición oral, selva y cerro</footer>
+</div>
+<div id="libro" onclick="cerrar(event)">
+    <div class="contenido"><span class="cerrar" onclick="cerrarLibro()">✖</span><h2 id="titulo"></h2><div class="region-badge" id="regionTag"></div><img id="img" alt="leyenda"><h4><i class="fas fa-bolt"></i> Cómo ataca / amenaza:</h4><p id="ataque"></p><h4><i class="fas fa-shield-alt"></i> Cómo evitarlo / protección:</h4><p id="evitar"></p><h4><i class="fas fa-scroll"></i> Relato y simbolismo:</h4><p id="texto"></p></div>
+</div>
+<script>
+// ========== 13 LEYENDAS ARGENTINAS CADA UNA CON SU IMAGEN ÚNICA ==========
+const leyendasData = [
+    { nombre: "El Pombero", region: "Litoral / NEA Guaraní", imagen: "https://cdn.pixabay.com/photo/2016/03/09/09/30/forest-1245988_1280.jpg", ataque: "Silba imitando voces, roba tabaco y comida, desorienta a quienes maltratan el monte.", evitar: "Dejar ofrendas: tabaco, miel o caña. No silbar de noche ni insultar al dueño del monte.", descripcion: "Duende protector del bosque y los animales. Pequeño, peludo, con grandes manos. Si escuchas su silbido cerca, estás en su territorio." },
+    { nombre: "La Luz Mala", region: "Llanura pampeana / Cuyo", imagen: "https://cdn.pixabay.com/photo/2017/01/20/14/56/nature-1995192_1280.jpg", ataque: "Bola de luz que persigue caminantes, provoca pérdida y mal de amanecida.", evitar: "Rezar un Credo, mostrar objeto de metal (cuchillo) o dibujar una cruz en el suelo.", descripcion: "Alma en pena sin sepultura cristiana. Flota sobre pastizales pantanosos; desaparece al ser insultada." },
+    { nombre: "El Nahuelito", region: "Patagonia (Lago Nahuel Huapi)", imagen: "https://cdn.pixabay.com/photo/2015/09/04/17/01/lake-922683_1280.jpg", ataque: "Sumerge botes pequeños, produce oleajes extraños.", evitar: "No navegar solitario al atardecer, portar amuleto de hierro.", descripcion: "Monstruo lacustre similar a Nessie. Serpiente gigante con joroba, avistada desde el siglo XIX." },
+    { nombre: "El Familiar", region: "Noroeste / Selva Tucumana", imagen: "https://cdn.pixabay.com/photo/2017/08/30/01/05/dog-2693690_1280.jpg", ataque: "Perro negro infernal que exige almas a cambio de riqueza en ingenios azucareros.", evitar: "No hacer pactos, rezar oraciones fuertes y evitar cañaverales de noche.", descripcion: "Bestia demoníaca invocada por dueños de ingenios. Aparece como perro encadenado; leyenda de explotación." },
+    { nombre: "La Viuda", region: "Centro y Norte argentino", imagen: "https://cdn.pixabay.com/photo/2015/11/07/11/18/woman-1031264_1280.jpg", ataque: "Seduce hombres noctámbulos y los lleva al cementerio matándolos del susto.", evitar: "No aceptar aventones de mujeres desconocidas tras medianoche, llevar ruda.", descripcion: "Mujer alta de negro con velo. Llora su viudez eterna; si la sigues, apareces en una tumba." },
+    { nombre: "El Lobisón", region: "Litoral (Entre Ríos, Corrientes)", imagen: "https://cdn.pixabay.com/photo/2016/11/29/05/19/wolf-1867798_1280.jpg", ataque: "Hombre lobo que se transforma martes y viernes de luna llena. Ataca ganado y personas.", evitar: "Usar látigo de cuero crudo o cuchillo bendecido. El séptimo hijo debe ser apadrinado por el presidente.", descripcion: "Tradición del séptimo hijo varón. Criatura feroz, pelaje negro, ojos brillantes." },
+    { nombre: "El Caballo Oscuro", region: "Sierras de Córdoba, San Luis", imagen: "https://cdn.pixabay.com/photo/2018/10/04/14/15/horse-3723839_1280.jpg", ataque: "Jinete fantasma que arrastra a quien lo monta hacia abismos.", evitar: "No silbar tres veces al anochecer ni montar caballos desconocidos sin la señal de la cruz.", descripcion: "Gaucho maldito de ojos de fuego. Su caballo tiene herraduras ardientes." },
+    { nombre: "El Yaguareté-abá", region: "Misiones, Selva Paranaense", imagen: "https://cdn.pixabay.com/photo/2012/03/01/00/55/jaguar-19620_1280.jpg", ataque: "Hombre jaguar que acecha cazadores furtivos, despedaza quienes dañan la selva.", evitar: "Respetar el monte, no cazar en exceso, llevar collar de semillas de guayubira.", descripcion: "Ser sobrenatural mitad tigre mitad hombre. Defensor de la fauna, puede volverse invisible." },
+    // NUEVAS LEYENDAS (5 más, total 13)
+    { nombre: "La Salamanca", region: "Noroeste (Catamarca, La Rioja)", imagen: "https://cdn.pixabay.com/photo/2016/11/22/22/24/cave-1850961_1280.jpg", ataque: "Lugar encantado donde el diablo baila con brujas. Quien entra sin respeto pierde el alma.", evitar: "No entrar de noche sin protección, llevar ramo de albahaca y rezar el Padre Nuestro al revés no, mejor evitar.", descripcion: "Cueva o gruta donde se realizan aquelarres. Los valientes que buscan poder pueden hacer pactos, pero pocos vuelven cuerdos." },
+    { nombre: "El Coquena", region: "Puna / Quebrada de Humahuaca", imagen: "https://cdn.pixabay.com/photo/2018/04/25/14/07/llama-3350159_1280.jpg", ataque: "Dueño de los rebaños de vicuñas y llamas. Castiga a quienes cazan sin respeto.", evitar: "Pedir permiso antes de cazar, no matar hembras preñadas. Dejar ofrendas de coca.", descripcion: "Ser mítico protector andino, pequeño y barbado. Vive en las alturas y cuida el equilibrio de la puna." },
+    { nombre: "El Ucumar", region: "Noroeste (Selva de Yungas)", imagen: "https://cdn.pixabay.com/photo/2016/12/05/15/52/bear-1883910_1280.jpg", ataque: "Hombre oso enorme que rapta mujeres y devora ganado.", evitar: "No adentrarse solo en la selva, usar amuletos de metal, evitar silbidos.", descripcion: "Criatura temida, similar al bigfoot sudamericano. Secuestra mujeres para llevarlas a su cueva. Su rugido hiela la sangre." },
+    { nombre: "La Telesita", region: "Santiago del Estero, Chaco", imagen: "https://cdn.pixabay.com/photo/2017/12/23/15/41/folk-dance-3036450_1280.jpg", ataque: "Espíritu de una bailarina que enloquece a quienes la ven danzar, los lleva a la muerte por agotamiento.", evitar: "No aceptar su invitación a bailar, rezar una oración por su alma.", descripcion: "Joven que murió quemada mientras bailaba. Su alma vaga en carnavales, aparece con ropa blanca y flores. Es la patrona de los bailarines." },
+    { nombre: "El Almamula", region: "Tucumán, La Rioja", imagen: "https://cdn.pixabay.com/photo/2017/06/14/21/24/woman-2403390_1280.jpg", ataque: "Mujer transformada en mula infernal que persigue a los hombres infieles.", evitar: "Ser fiel en el amor, no cruzar caminos desiertos a media noche sin protección de ruda.", descripcion: "Pena del purgatorio: mujer pecadora condenada a correr como mula de fuego. Sus relinchos anuncian desgracia." }
+];
+
+// Inicialización
+let container = document.getElementById('container');
+let searchInput = document.getElementById('search');
+let resultCountSpan = document.getElementById('resultCount');
+let leyendasActuales = [...leyendasData];
+
+function renderizarLeyendas(listaLeyendas) {
+    container.innerHTML = '';
+    if (listaLeyendas.length === 0) {
+        container.innerHTML = `<div class="empty-message"><i class="fas fa-ghost"></i> No se encontraron leyendas con ese nombre...<br><span style="font-size:0.9rem;">Buscá 'Pombero', 'Luz Mala', 'Coquena' o 'Salamanca'</span></div>`;
+        resultCountSpan.innerHTML = `🌙 0 resultados 🌙`;
+        return;
+    }
+    resultCountSpan.innerHTML = `✨ ${listaLeyendas.length} leyenda${listaLeyendas.length !== 1 ? 's' : ''} encontrada${listaLeyendas.length !== 1 ? 's' : ''} ✨`;
+    listaLeyendas.forEach(ley => {
+        let card = document.createElement('div');
+        card.className = 'card';
+        let icono = '<i class="fas fa-dragon"></i>';
+        if (ley.nombre.includes("Pombero")) icono = '<i class="fas fa-feather-alt"></i>';
+        else if (ley.nombre.includes("Luz")) icono = '<i class="fas fa-lightbulb"></i>';
+        else if (ley.nombre.includes("Nahuel")) icono = '<i class="fas fa-fish"></i>';
+        else if (ley.nombre.includes("Viuda")) icono = '<i class="fas fa-female"></i>';
+        else if (ley.nombre.includes("Lobisón")) icono = '<i class="fas fa-paw"></i>';
+        else if (ley.nombre.includes("Yaguareté")) icono = '<i class="fas fa-paw"></i>';
+        else if (ley.nombre.includes("Coquena")) icono = '<i class="fas fa-mountain"></i>';
+        else if (ley.nombre.includes("Ucumar")) icono = '<i class="fas fa-paw"></i>';
+        else if (ley.nombre.includes("Telesita")) icono = '<i class="fas fa-music"></i>';
+        else if (ley.nombre.includes("Almamula")) icono = '<i class="fas fa-horse"></i>';
+        else if (ley.nombre.includes("Salamanca")) icono = '<i class="fas fa-fire"></i>';
+        card.innerHTML = `<img class="card-img" src="${ley.imagen}" alt="${ley.nombre}" loading="lazy"><h3>${icono} ${ley.nombre}</h3><p><i class="fas fa-map-marker-alt"></i> ${ley.region.substring(0, 35)}</p>`;
+        card.onclick = () => mostrarLibro(ley);
+        container.appendChild(card);
+    });
+}
+
+function filtrarLeyendas() {
+    let term = searchInput.value.toLowerCase().trim();
+    if (term === "") { leyendasActuales = [...leyendasData]; renderizarLeyendas(leyendasActuales); return; }
+    let filtradas = leyendasData.filter(l => l.nombre.toLowerCase().includes(term) || l.region.toLowerCase().includes(term) || l.descripcion.toLowerCase().includes(term) || l.ataque.toLowerCase().includes(term));
+    leyendasActuales = filtradas;
+    renderizarLeyendas(leyendasActuales);
+}
+
+function mostrarLibro(ley) {
+    document.getElementById('titulo').innerText = ley.nombre;
+    document.getElementById('regionTag').innerHTML = `<i class="fas fa-globe-americas"></i> ${ley.region}`;
+    let imgElement = document.getElementById('img');
+    imgElement.src = ley.imagen;
+    imgElement.alt = ley.nombre;
+    document.getElementById('ataque').innerHTML = ley.ataque;
+    document.getElementById('evitar').innerHTML = ley.evitar;
+    document.getElementById('texto').innerHTML = ley.descripcion;
+    document.getElementById('libro').style.display = 'flex';
+}
+
+function cerrarLibro() { document.getElementById('libro').style.display = 'none'; }
+function cerrar(e) { if (e.target === document.getElementById('libro')) cerrarLibro(); }
+
+searchInput.addEventListener('input', filtrarLeyendas);
+renderizarLeyendas(leyendasData);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarLibro(); });
+</script>
+</body>
+</html>
